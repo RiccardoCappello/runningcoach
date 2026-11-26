@@ -192,28 +192,57 @@ main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
 /* Hero workout card — bold typography, big metrics, full-width thumb CTA */
 .card-hero {
-  padding: 20px 20px 18px; border-radius: 18px;
+  padding: 16px 18px 14px; border-radius: 18px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
   animation: rise .22s ease both;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.card-hero h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
-.hero-metrics {
-  display: flex; gap: 28px; margin: 14px 0 6px; padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-.hero-metrics b { display: block; font-family: var(--font-mono); font-size: 1.65rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
-.hero-metrics b small { font-size: .95rem; font-weight: 500; color: var(--muted); }
-.hero-metrics span { display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-top: 3px; }
+.card-hero h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+.total-hero b { font-size: 1.45rem; line-height: 1.1; }
+.total-hero span { font-size: .8rem; }
+/* the hero's steps: dense rows, warm-up / jog / cool-down quieter and smaller */
+.card-hero .segs li { padding: 6px 0; }
+.card-hero .segs li.quiet { padding: 3px 0; font-size: .86rem; }
+.card-hero .segs li.quiet .num small { display: inline; margin-left: 6px; }
 
-.card footer.hero-foot { display: flex; gap: 8px; margin-top: 16px; padding-top: 14px; }
-.hero-cta { flex: 1; min-height: 46px; font-size: .95rem; border-radius: 12px; }
-.hero-adj { min-height: 46px; padding: 0 16px; border-radius: 12px; font-size: .88rem; }
+/* compact session: one line that unfolds (secondary sessions, the next day) */
+.card.card-compact { padding: 0; box-shadow: none; margin-bottom: 8px; }
+details.card-compact > summary {
+  color: var(--ink); font-weight: 600; margin: 0;
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+  cursor: pointer; list-style: none;
+}
+.card-compact > summary::-webkit-details-marker { display: none; }
+.card-compact > summary::after {
+  content: "›"; color: var(--muted); font-size: 1.1rem; line-height: 1; transition: transform .15s ease;
+}
+.card-compact[open] > summary::after { transform: rotate(90deg); }
+details.card-compact[open] > summary { margin-bottom: 0; }
+.cc-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); }
+.cc-dot.k-easy { background: var(--k-easy); } .cc-dot.k-long { background: var(--k-long); }
+.cc-dot.k-quality { background: var(--k-quality); } .cc-dot.k-tt { background: var(--k-tt); }
+.cc-dot.k-xt { background: var(--k-xt); } .cc-dot.k-strength { background: var(--k-strength); }
+.cc-title { flex: 1; min-width: 0; font-weight: 700; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-title small { color: var(--muted); font-weight: 500; }
+.cc-meta { font-family: var(--font-mono); font-size: .84rem; white-space: nowrap; }
+.cc-meta small { color: var(--muted); }
+.cc-done { margin-right: 6px; color: var(--green); }
+.cc-done.c-no { color: var(--accent); } .cc-done.c-partial { color: var(--muted); }
+.card-compact .segs, .card-compact .note, .cc-foot { margin-left: 14px; margin-right: 14px; }
+.card-compact .segs { margin-top: 0; border-top: 1px solid var(--line); }
+.card-compact .segs li:first-child { border-top: 0; }
+.cc-foot { margin-top: 6px; margin-bottom: 12px; font-size: .86rem; font-weight: 600; }
+.card.rest-line { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: var(--card-2); box-shadow: none; }
+.rest-line .tag { margin: 0; }
+
+.card footer.hero-foot { display: flex; gap: 8px; margin-top: 10px; padding-top: 12px; }
+.hero-cta { flex: 1; min-height: 42px; font-size: .95rem; border-radius: 12px; }
+.hero-adj { min-height: 42px; padding: 0 16px; border-radius: 12px; font-size: .88rem; }
 .adapt-drawer {
   margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
   display: flex; flex-direction: column; gap: 10px;
 }
-.up-head { margin-top: 22px; font-size: .88rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.up-head { margin: 18px 0 8px; font-size: .88rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 
 /* sub-navigation pill bar (Week / Full plan / Season) */
 .subtabs {
