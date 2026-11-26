@@ -125,29 +125,95 @@ h3 { font-size: 1.05rem; font-weight: 700; margin: 0; letter-spacing: -0.015em; 
 }
 .gear svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* bottom tab bar — crisp, quiet, zero clutter */
+/* floating pill bottom dock — native iOS / flagship feel */
 .tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  display: flex; justify-content: space-around;
-  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--card) 94%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--line);
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30;
+  width: min(360px, calc(100% - 32px));
+  display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
+  height: 56px; padding: 4px 6px; border-radius: 99px;
+  background: rgba(15, 15, 15, .92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
+}
+@media (prefers-color-scheme: dark) {
+  .tabs { background: rgba(24, 24, 24, .92); border-color: rgba(255, 255, 255, .1); box-shadow: 0 14px 36px rgba(0, 0, 0, .6); }
 }
 .tabs a {
-  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  color: var(--muted); text-decoration: none; font-size: .68rem; font-weight: 600; letter-spacing: .01em;
-  transition: color .15s ease;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  height: 46px; border-radius: 99px;
+  color: rgba(245, 245, 245, .52); text-decoration: none; font-size: .64rem; font-weight: 600; letter-spacing: .01em;
+  transition: color .15s ease, background-color .15s ease;
 }
-.tabs svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-.tabs a.on { color: var(--accent); font-weight: 700; }
-.tabs a.on::before {
-  content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 2.5px;
-  background: var(--accent); border-radius: 0 0 3px 3px;
+.tabs svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tabs a.on { color: #ffffff; background: var(--accent); font-weight: 700; }
+.tabs a.on::before { display: none; }
+main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+/* top bar meta */
+.top-meta { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+.top-meta b { color: var(--ink); }
+.streak-tag {
+  font-size: .68rem; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent);
 }
-@media (max-width: 400px) { .tabs a { font-size: .64rem; } .tabs svg { width: 19px; height: 19px; } }
+
+/* Open editorial Today header (zero heavy black box!) */
+.today-head { margin: 8px 0 18px; }
+.th-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.th-date { display: flex; align-items: center; gap: 8px; }
+.th-date h1 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+.th-nav {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 99px;
+  text-decoration: none; color: var(--muted); font-size: 1.2rem; font-weight: 600; line-height: 1;
+}
+.th-nav:hover { background: var(--card-2); color: var(--ink); }
+
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 99px;
+  background: var(--card); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; font-size: .78rem; font-weight: 700; white-space: nowrap;
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pill-btn .b-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.pill-btn.level-green .b-dot { background: var(--ink); }
+.pill-btn.level-amber { border-color: var(--amber); color: var(--amber); }
+.pill-btn.level-red { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+.canvas-strip { margin-top: 14px; }
+.canvas-strip .legend { display: none; }
+.canvas-strip .strip { margin: 0 0 10px; }
+.slim-prog { height: 3px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.slim-prog span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+
+/* Hero workout card — bold typography, big metrics, full-width thumb CTA */
+.card-hero {
+  padding: 20px 20px 18px; border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+  animation: rise .22s ease both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.card-hero h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+.hero-metrics {
+  display: flex; gap: 28px; margin: 14px 0 6px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-metrics b { display: block; font-family: var(--font-mono); font-size: 1.65rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.hero-metrics b small { font-size: .95rem; font-weight: 500; color: var(--muted); }
+.hero-metrics span { display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-top: 3px; }
+
+.card footer.hero-foot { display: flex; gap: 8px; margin-top: 16px; padding-top: 14px; }
+.hero-cta { flex: 1; min-height: 46px; font-size: .95rem; border-radius: 12px; }
+.hero-adj { min-height: 46px; padding: 0 16px; border-radius: 12px; font-size: .88rem; }
+.adapt-drawer {
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.up-head { margin-top: 22px; font-size: .88rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 
 /* sub-navigation pill bar (Week / Full plan / Season) */
 .subtabs {
