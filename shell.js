@@ -160,8 +160,14 @@ window.fetch = async (input, init) => {
   const url = typeof input === "string" ? input : input.url;
   if (bridge && url.startsWith("/") && !url.startsWith("//")) {
     const method = (init && init.method) || "GET";
+    const body = (init && init.body != null) ? String(init.body) : "";
+    let ctype = "";
+    if (init && init.headers) {
+      if (init.headers instanceof Headers) ctype = init.headers.get("content-type") || "";
+      else ctype = init.headers["Content-Type"] || init.headers["content-type"] || "";
+    }
     const r = await queued(async () => {
-      const res = await request(method, url);
+      const res = await request(method, url, body, ctype);
       if (method !== "GET") await syncfs(false).catch((e) => console.warn("save failed", e));   // e.g. a watch sync
       return res;
     });
@@ -188,8 +194,10 @@ window.coachShell = {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   },
   async backup() {
-    await busy;
-    const bytes = py.FS.readFile("/data/coach.db");
+    const bytes = await queued(async () => {
+      await syncfs(false).catch(() => {});
+      return py.FS.readFile("/data/coach.db");
+    });
     const name = `runningcoach-${new Date().toISOString().slice(0, 10)}.db`;
     const file = new File([bytes], name, { type: "application/octet-stream" });
     // the app remembers the date, so Today stops reminding (and Settings shows it)
