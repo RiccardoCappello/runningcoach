@@ -153,7 +153,17 @@ h3 { font-size: 1.05rem; font-weight: 700; margin: 0; letter-spacing: -0.015em; 
 main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
 /* top bar meta */
-.top-meta { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+.topbar { gap: 12px; }
+.brand { flex: none; }
+/* one line, never split into columns: the text and the bold km stay together */
+.top-meta {
+  font-family: var(--font-mono); font-size: .74rem; color: var(--muted);
+  display: block; min-width: 0; text-align: right;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.top-meta .streak-tag { margin-left: 5px; }
+/* on a phone, Today's top bar shows the logo only, so the week line fits on one row */
+@media (max-width: 460px) { .topbar:has(.top-meta) .brand-name { display: none; } }
 .top-meta b { color: var(--ink); }
 .streak-tag {
   font-size: .68rem; font-weight: 700; padding: 1px 6px; border-radius: 99px;
@@ -530,8 +540,9 @@ th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line
 .form label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: .92rem; }
 .form label.check { flex-direction: row; align-items: center; gap: 10px; font-weight: 500; }
 .form small, legend small, .hint { font-weight: 400; color: var(--muted); font-size: .83rem; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.row3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.row3 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.row2 > *, .row3 > * { min-width: 0; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 legend { font-weight: 600; font-size: .92rem; margin-bottom: 6px; padding: 0; }
 input[type=number], input[type=date], input[type=text], input[type=password], select, textarea {
@@ -593,6 +604,7 @@ details[open] > summary { margin-bottom: 10px; }
 .rule {
   color: var(--muted); font-family: var(--font-mono); font-size: .72rem; font-weight: 600;
   background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px;
+  white-space: nowrap;
 }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .dot.level-green { background: var(--green); }
@@ -654,11 +666,26 @@ details[open] > summary { margin-bottom: 10px; }
 .move-status li.err { color: var(--red); font-weight: 600; }
 .move-status li.wrn { color: var(--warn-ink); }
 .move-board { display: flex; flex-direction: column; gap: 7px; }
-.mslot { display: grid; grid-template-columns: 3.3rem 1fr; gap: 10px; align-items: center; padding: 3px; border-radius: 12px; }
-.mslot-day { text-align: center; line-height: 1.2; }
+.mslot { display: grid; grid-template-columns: 3.3rem minmax(0, 1fr); gap: 10px; align-items: start; padding: 3px; border-radius: 12px; }
+.mslot-day {
+  display: block; text-align: center; line-height: 1.2; padding: 6px 0; min-height: 0; width: 100%;
+  background: none; border: 1px solid transparent; border-radius: 10px; color: var(--ink); font-weight: 400;
+}
+.mslot-day:hover { background: var(--card-2); }
+.mslot-day:disabled { opacity: 1; cursor: default; background: none; }
 .mslot-day b { display: block; font-size: .9rem; }
 .mslot-day small { color: var(--muted); font-size: .74rem; font-family: var(--font-mono); }
-.mslot.selected .mcard { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.mcards { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.mcard.mempty {
+  color: var(--muted); font-size: .88rem; background: var(--card-2); border-left-color: var(--line);
+  border-style: dashed; cursor: pointer; min-height: 44px;
+}
+.mcard.mempty.locked { cursor: not-allowed; opacity: .58; }
+.mcard.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.mslot.selected .mslot-day { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.mslot.selected .mcard { border-color: var(--accent); }
+/* while something is picked, show where it can go */
+.move-board.picking .mslot:not(.locked) .mcards { outline: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; border-radius: 10px; }
 .mslot.drop-over { background: var(--accent-soft); }
 .mslot.dragging { opacity: .45; }
 .mcard {
