@@ -12,18 +12,22 @@ const BASE = location.origin + location.pathname;          // …/coach/ : share
 
 let py, bridge, busy = Promise.resolve(), pageListeners = [];
 
-function say(msg) { const m = $("boot-msg"); if (m) m.textContent = msg; }
+function say(msg, pct) {
+  const m = $("boot-msg"); if (m) m.textContent = msg;
+  const f = $("boot-fill"); if (f && pct != null) f.style.width = pct + "%";
+}
 
 async function boot() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* ok */ }
-  say("Loading Python…");
+  say("Loading runtime…", 18);
   py = await loadPyodide({ indexURL: PYODIDE });
   const FS = py.FS;
   FS.mkdirTree("/data");
   FS.mount(py.FS.filesystems.IDBFS, {}, "/data");
   await syncfs(true);                                         // IndexedDB -> /data
-  say("Loading the coach…");
+  say("Loading packages…", 45);
   await py.loadPackage(PACKAGES);
+  say("Loading Tartagnan…", 72);
   const ver = (await (await fetch("version.txt", { cache: "no-cache" })).text()).trim();
   const wheels = (await (await fetch("wheels/list.txt?v=" + ver)).text()).trim().split("\n");
   const micropip = py.pyimport("micropip");
@@ -32,8 +36,10 @@ async function boot() {
   FS.mkdirTree("/app");
   py.unpackArchive(zip, "zip", { extractDir: "/app" });
   py.runPython("import sys; sys.path.insert(0, '/app')");
+  say("Opening plan…", 92);
   bridge = py.pyimport("bridge");
   bridge.init(BASE);
+  say("Ready", 100);
   $("boot").hidden = true;
   $("app").hidden = false;
   window.addEventListener("hashchange", () => { if (!navigating) go(route()); });

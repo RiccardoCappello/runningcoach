@@ -681,8 +681,26 @@ details[open] > summary { margin-bottom: 10px; }
 .addx { display: block; padding: 10px 2px 14px; text-decoration: none; font-weight: 600; font-size: .9rem; }
 .addx small { color: var(--muted); font-weight: 400; margin-left: 4px; }
 
-/* interactive week day-swapper */
-.week-actions { display: flex; justify-content: center; margin: -2px 0 12px; }
+/* inline monochrome SVG icon */
+.ico { vertical-align: -2px; flex: none; opacity: .82; }
+
+/* interactive week day-swapper & quiet adaptation link */
+.week-actions { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin: -2px 0 12px; }
+.week-actions:empty { display: none; }
+.adapted-link {
+  font-size: .82rem; font-weight: 500; color: var(--text-secondary); text-decoration: none;
+  padding: 6px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  background: var(--bg-surface); transition: border-color .15s ease, color .15s ease;
+}
+.adapted-link:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.adj-delta { font-family: var(--font-mono); font-size: .74rem; opacity: .75; margin-left: 3px; font-variant-numeric: tabular-nums; }
+.adapt-impact {
+  margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--border-subtle);
+  font-size: .78rem; color: var(--text-secondary); font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.adapt-impact b { color: var(--text-primary); font-weight: 600; }
+.log-more { margin: 4px 0; }
+.log-more .form { gap: 14px; padding-top: 4px; }
 .move-panel {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 16px; margin: 0 0 16px; box-shadow: var(--shadow-md);

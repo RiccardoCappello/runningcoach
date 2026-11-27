@@ -15,24 +15,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=494ef10a9e">
+  <link rel="stylesheet" href="static/style.css?v=907216e4de">
   <script>document.documentElement.classList.add("js")</script>
   <style>
-    #boot { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    #boot { min-height: 85vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
             gap: 14px; text-align: center; padding: 24px; }
-    #boot img { width: 72px; height: 72px; animation: pulse 1.6s ease-in-out infinite; }
-    #boot small { opacity: .65; max-width: 30em; }
-    @keyframes pulse { 50% { transform: scale(.92); opacity: .7; } }
+    #boot img { width: 68px; height: 68px; border-radius: 16px; }
+    #boot-msg { margin: 0; font-size: .92rem; font-weight: 500; color: #F3F4F6; }
+    #boot-bar { width: min(220px, 70vw); height: 3px; background: #1C1C22; border-radius: 2px; overflow: hidden; }
+    #boot-fill { display: block; height: 100%; width: 10%; background: #DC2626; transition: width .25s ease; }
+    #boot small { color: #646670; font-size: .78rem; max-width: 28em; }
   </style>
 </head>
 <body>
   <div id="boot">
     <img src="static/icon.svg" alt="">
-    <p id="boot-msg">Starting your coach…</p>
-    <small>The first start downloads about 15 MB; after that it opens offline. Everything you enter stays on this phone.</small>
+    <p id="boot-msg">Starting Tartagnan…</p>
+    <div id="boot-bar" aria-hidden="true"><i id="boot-fill"></i></div>
+    <small>First start downloads ~15 MB; after that it opens offline. Everything stays on this phone.</small>
   </div>
   <div id="app" hidden></div>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
-  <script src="shell.js?v=494ef10a9e"></script>
+  <script src="shell.js?v=907216e4de"></script>
 </body>
 </html>
