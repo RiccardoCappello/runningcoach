@@ -579,6 +579,20 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); f
 .big small { font-size: .95rem; color: var(--muted); font-weight: 400; }
 .change { font-weight: 600; }
 
+/* setup: quick or personalised */
+.setup-choice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 10px 0 14px; }
+.choice-card {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--ink); text-decoration: none;
+}
+a.choice-card:hover { border-color: var(--accent); }
+.choice-card.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.choice-card b { font-size: .98rem; }
+.choice-time { font-family: var(--font-mono); font-size: .74rem; color: var(--accent); font-weight: 600; }
+.choice-card small { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+@media (max-width: 380px) { .setup-choice { grid-template-columns: 1fr; } }
+
 /* onboarding stepper */
 .steps { display: flex; gap: 4px; margin: 10px 0 4px; }
 .steps span { flex: 1; height: 4px; border-radius: 99px; background: var(--line); }
