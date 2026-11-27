@@ -194,20 +194,19 @@ window.coachShell = {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   },
   async backup() {
+    // Mark backed-up and persist to IndexedDB BEFORE opening the iOS share sheet:
+    // on iOS PWA, "Save to Files" can background the page or throw AbortError after saving,
+    // which previously skipped /settings/backed-up and left "Last backup XX days ago" stuck.
     const bytes = await queued(async () => {
+      await request("POST", "/settings/backed-up");
       await syncfs(false).catch(() => {});
       return py.FS.readFile("/data/coach.db");
     });
-    const name = `runningcoach-${new Date().toISOString().slice(0, 10)}.db`;
+    document.querySelectorAll(".banner.backup").forEach((b) => b.remove());
+    const name = `tartagnan-${new Date().toISOString().slice(0, 10)}.db`;
     const file = new File([bytes], name, { type: "application/octet-stream" });
-    // the app remembers the date, so Today stops reminding (and Settings shows it)
-    const saved = async () => {
-      await queued(() => request("POST", "/settings/backed-up"));
-      await syncfs(false);
-      document.querySelectorAll(".banner.backup").forEach((b) => b.remove());
-    };
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "Tartagnan backup" }); await saved(); return; }
+      try { await navigator.share({ files: [file], title: "Tartagnan backup" }); return; }
       catch (e) { if (e.name === "AbortError") return; }
     }
     const a = document.createElement("a");
@@ -216,7 +215,6 @@ window.coachShell = {
     document.body.append(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-    await saved();
   },
   restore() {
     const inp = document.createElement("input");
