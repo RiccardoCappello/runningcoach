@@ -1,6 +1,6 @@
 {
-  "name": "RunningCoach",
-  "short_name": "Coach",
+  "name": "Tartagnan",
+  "short_name": "Tartagnan",
   "start_url": "./#/today",
   "scope": "./",
   "display": "standalone",

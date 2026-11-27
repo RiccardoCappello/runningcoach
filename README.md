@@ -1,4 +1,4 @@
-# RunningCoach
+# Tartagnan
 
 A personal running coach that runs entirely in your phone's browser: open
 **https://riccardocappello.github.io/runningcoach/** and add it to the home screen (iPhone: Share → Add to Home Screen;

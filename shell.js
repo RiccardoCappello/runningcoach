@@ -109,7 +109,7 @@ function render(html, frag) {
   pageListeners = [];
   html = html.replace(/(href|src)="\/static\//g, '$1="static/').replace(/href="\//g, 'href="#/');
   const doc = new DOMParser().parseFromString(html, "text/html");
-  document.title = doc.title || "RunningCoach";
+  document.title = doc.title || "Tartagnan";
   const app = $("app");
   app.replaceChildren(...doc.body.childNodes);
   // scripts inserted this way don't run: re-create them, each in its own block so that page
@@ -207,7 +207,7 @@ window.coachShell = {
       document.querySelectorAll(".banner.backup").forEach((b) => b.remove());
     };
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "RunningCoach backup" }); await saved(); return; }
+      try { await navigator.share({ files: [file], title: "Tartagnan backup" }); await saved(); return; }
       catch (e) { if (e.name === "AbortError") return; }
     }
     const a = document.createElement("a");
@@ -227,7 +227,7 @@ window.coachShell = {
       if (!f) return;
       const bytes = new Uint8Array(await f.arrayBuffer());
       if (new TextDecoder().decode(bytes.slice(0, 15)) !== "SQLite format 3") {
-        alert("That isn't a RunningCoach backup.");
+        alert("That isn't a Tartagnan backup.");
         return;
       }
       if (!confirm("Replace everything on this phone with this backup?")) return;
