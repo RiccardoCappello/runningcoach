@@ -261,19 +261,21 @@ details.card-compact[open] > summary { margin-bottom: 0; }
 }
 .up-head { margin: 18px 0 8px; font-size: .88rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 
-/* Unified sub-navigation bar (Week / Plan / Season, Progress, Me) */
+/* Unified full-width sub-navigation bar (Week / Plan / Season, Progress, Me) */
 .subtabs {
-  display: flex; gap: 24px; margin: 12px 0 20px;
+  display: flex; width: 100%; gap: 0; margin: 4px 0 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
 .subtabs a, .subtabs button {
-  position: relative; display: inline-flex; align-items: center;
+  position: relative; flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
   background: none; border: 0; border-radius: 0;
-  padding: 10px 0 11px; min-height: 44px; cursor: pointer; text-decoration: none;
+  padding: 10px 8px 11px; min-height: 44px; cursor: pointer; text-decoration: none;
   font-size: .88rem; font-weight: 500; color: var(--text-secondary); letter-spacing: -0.01em;
-  transition: color .15s ease;
+  white-space: nowrap;
+  transition: color .15s ease, background-color .15s ease;
 }
-.subtabs a:hover, .subtabs button:hover { color: var(--text-primary); }
+.subtabs a:hover, .subtabs button:hover { color: var(--text-primary); background: var(--bg-surface); }
 .subtabs a.on, .subtabs button.on { color: var(--text-primary); font-weight: 600; }
 .subtabs a.on::after, .subtabs button.on::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent-fg);
