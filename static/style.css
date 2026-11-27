@@ -846,11 +846,41 @@ a.tile:hover { border-color: var(--accent); }
 .lk-plan { background: color-mix(in srgb, var(--c-bar) 40%, var(--card)); }
 .lk-fit, .lk-fat, .legend i.lk-fit, .legend i.lk-fat { width: 14px; height: 0; border: 0; border-top: 2px solid var(--c-fit); border-radius: 2px; }
 .lk-fat, .legend i.lk-fat { border-top-color: var(--c-fat); }
+.lk-band, .legend i.lk-band { background: color-mix(in srgb, var(--c-fit) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c-fit) 35%, transparent); }
+.load-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+@media (max-width: 480px) { .load-metrics { grid-template-columns: repeat(2, 1fr); } }
+.lm-item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; }
+.lm-lbl { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.lm-lbl small { text-transform: none; letter-spacing: 0; opacity: .8; }
+.lm-val { font-size: 1.15rem; font-family: var(--font-mono); line-height: 1.2; }
+.lm-sub { font-size: .72rem; color: var(--muted); }
+.lm-item.st-red .lm-val { color: var(--red); }
+.lm-item.st-amber .lm-val { color: var(--amber); }
+.lm-item.st-green .lm-val { color: var(--green); }
+.load-gauge { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 8px; margin-bottom: 10px; }
+.lg-bar { position: relative; display: flex; height: 10px; border-radius: 999px; overflow: visible; background: var(--card-2); }
+.lg-z { height: 100%; }
+.lg-z:first-child { border-radius: 999px 0 0 999px; }
+.lg-z:nth-child(4) { border-radius: 0 999px 999px 0; }
+.lg-fresh { background: color-mix(in srgb, var(--st-blue) 22%, var(--card-2)); }
+.lg-ok { background: color-mix(in srgb, var(--green) 32%, var(--card-2)); }
+.lg-hi { background: color-mix(in srgb, var(--amber) 45%, var(--card-2)); }
+.lg-spike { background: color-mix(in srgb, var(--red) 45%, var(--card-2)); }
+.lg-pin { position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); box-shadow: 0 0 0 2px var(--card); }
+.lg-pin.st-red { background: var(--red); }
+.lg-pin.st-amber { background: var(--amber); }
+.lg-pin.st-green { background: var(--green); }
+.lg-ticks { position: relative; height: 14px; margin-top: 4px; font-size: .68rem; font-family: var(--font-mono); color: var(--muted); }
+.lg-ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+.lg-ticks span:first-child { left: 0; transform: none; }
+.lg-zones { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: .7rem; color: var(--muted); flex-wrap: wrap; }
+.lg-zones b { color: var(--ink); font-weight: 600; }
 .loadchart { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 6px 2px; }
 .loadchart svg { width: 100%; height: 190px; display: block; touch-action: pan-y; }
 .loadchart .grid { stroke: var(--line); stroke-width: 1; }
 .loadchart .axis { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
 .loadchart .futurebg { fill: var(--card-2); }
+.loadchart .safeband { fill: color-mix(in srgb, var(--c-fit) 12%, transparent); stroke: none; }
 .loadchart .b-done { fill: var(--c-bar); }
 .loadchart .b-assumed { fill: color-mix(in srgb, var(--c-bar) 65%, var(--card)); }
 .loadchart .b-plan { fill: color-mix(in srgb, var(--c-bar) 40%, var(--card)); }
