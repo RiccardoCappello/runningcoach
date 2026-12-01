@@ -1,9 +1,9 @@
 // Offline: the app's files and Python (from the CDN) are kept in the cache. The CDN files are
 // versioned and never change -> cache first. The app's own files -> the network if it answers
 // within 3 s (a new version arrives at once), else the cached copy (offline, weak signal).
-const VERSION = "92052d0b6b";
+const VERSION = "1cdd494ed8";
 const CACHE = "coach-phone-" + VERSION;
-const PRECACHE = ["version.txt", "wheels/list.txt?v=92052d0b6b", "app.zip?v=92052d0b6b", "wheels/fastapi-0.115.12-py3-none-any.whl", "wheels/python_multipart-0.0.20-py3-none-any.whl", "wheels/starlette-0.46.2-py3-none-any.whl"];
+const PRECACHE = ["version.txt", "wheels/list.txt?v=1cdd494ed8", "app.zip?v=1cdd494ed8", "wheels/fastapi-0.115.12-py3-none-any.whl", "wheels/python_multipart-0.0.20-py3-none-any.whl", "wheels/starlette-0.46.2-py3-none-any.whl"];
 const CDN = "https://cdn.jsdelivr.net/pyodide/";
 const FONTS = ["https://fonts.googleapis.com/", "https://fonts.gstatic.com/"];
 
